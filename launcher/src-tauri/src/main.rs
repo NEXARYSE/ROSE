@@ -164,7 +164,7 @@ fn load_when_available(state: &Launcher, waiting: impl FnOnce()) -> Reply<Bootst
     Ok(Bootstrap {
         platform: platform::capabilities(&state.base, &config),
         first_run: first_run && notice.is_none(),
-        app_version: "1.0".to_owned(),
+        app_version: "1.1".to_owned(),
         system_language: config::system_language(),
         config,
         config_path,

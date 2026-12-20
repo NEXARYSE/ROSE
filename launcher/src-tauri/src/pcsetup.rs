@@ -134,11 +134,11 @@ pub(crate) struct CoreMismatch {
 }
 
 pub(crate) fn core_mismatch(selected: &Path) -> Option<CoreMismatch> {
-    if !cfg!(windows) || "rose-1.0-on-0.8.1" == "dev" {
+    if !cfg!(windows) || env!("VODKA_BUILD_ID") == "dev" {
         return None;
     }
     let launcher = std::env::current_exe().ok()?;
-    compare_cores(selected, &launcher.with_file_name("ROSE-runtime.exe"), "rose-1.0-on-0.8.1")
+    compare_cores(selected, &launcher.with_file_name("ROSE-runtime.exe"), env!("VODKA_BUILD_ID"))
 }
 
 fn compare_cores(selected: &Path, sibling: &Path, launcher_build: &'static str) -> Option<CoreMismatch> {
@@ -183,7 +183,7 @@ impl SelectedRuntime {
     }
 
     fn selected(config: &Config) -> Self {
-        Self::of(crate::updater::installed_build_id(&config.paths.larp_exe), "rose-1.0-on-0.8.1")
+        Self::of(crate::updater::installed_build_id(&config.paths.larp_exe), env!("VODKA_BUILD_ID"))
     }
 
     fn describe(&self) -> String {
